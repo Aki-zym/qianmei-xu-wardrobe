@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Studio index — Qianmei Xu</title>
+<style>
+*{box-sizing:border-box}body{background:#f7f5ef;color:#403e39;margin:auto;width:90%;max-width:1230px;font:16px Georgia,serif}nav,footer,.tools{display:flex;align-items:center;gap:1.6rem;flex-wrap:wrap;padding:22px 0;border-bottom:1px solid #d5cec0}nav,small,footer,.tools,aside{font:13px/1.6 'Courier New',monospace}a,button{color:inherit;text-decoration:none;cursor:pointer}nav a:first-child{margin-right:auto}a:hover,a.active,button:hover{color:#805151;text-decoration:underline;text-underline-offset:5px}h1{font:normal clamp(32px,5vw,64px)/1.1 Georgia;margin:32px 0 12px;letter-spacing:-.04em}p{max-width:610px;line-height:1.6;margin:10px 0 26px}button{font:inherit;background:none;padding:0;border:0;text-align:left}section{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 2vw;padding:15px 0 50px}section button{min-width:0;font-size:clamp(17px,2vw,25px)}figure{margin:0 0 14px;background:#eae7df;height:clamp(220px,33vw,440px);display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,#eceae3,#e7e2da)}figure img{width:100%;height:100%;object-fit:contain;min-height:0;padding:5%;filter:drop-shadow(1px 3px 4px #332a231f)}small{display:block;color:#72665c;margin-bottom:4px}footer{border-top:1px solid #d5cec0;border-bottom:none;justify-content:space-between}dialog{background:#faf8f2;color:inherit;width:min(96vw,1250px);max-width:none;border:none;padding:12px 3vw 20px;max-height:96dvh}dialog::backdrop{background:#27211dc4}.tools{justify-content:space-between;padding:8px 0 14px}.tools button{padding:5px}#stage{display:grid;place-items:center;height:62dvh;margin:12px auto;overflow:auto}#stage img{max-width:100%;max-height:61dvh;display:block}#stage.zoom img{max-width:none;max-height:none}#stage.zoom{place-items:start}#strip{display:flex;gap:10px;overflow:auto;padding:4px}#strip button{flex:none}#strip img{height:60px;width:58px;object-fit:contain;background:#eeeae3}#strip .sel{outline:1px solid #845d4b;outline-offset:2px}.samples{grid-template-columns:repeat(4,1fr)}.samples figure{height:22vw;max-height:310px;background:#100f10}.samples button{font-size:18px}.crop{display:block;position:relative;overflow:hidden;width:min(100%,var(--w))}.crop img,#stage .crop img{position:absolute;max-width:none;max-height:none;height:auto;padding:0;filter:none}#stage.zoom .crop{width:var(--actual)}aside{margin:15px 0;display:flex;gap:20px;flex-wrap:wrap}aside button{border-bottom:1px solid}#caption{margin:5px 0 12px;font-size:15px} @media(max-width:730px){nav,.tools{gap:12px;font-size:12px}nav a:first-child{width:100%}section,.samples{grid-template-columns:repeat(2,1fr);gap:20px 12px}figure{height:53vw}.samples figure{height:45vw}.samples button{font-size:15px}#stage{height:52dvh}#stage img{max-height:51dvh}#strip img{height:46px;width:42px}}
+#strip button:has(.crop){width:54px;background:#100f10;height:50px;display:grid;place-items:center}#strip .crop img{height:auto;object-fit:initial}.crop{background:#0b0a0c}.crop[data-piece="10"] img{clip-path:polygon(39% 40.6%,74.1% 40.6%,74.1% 45%,70.5% 49%,70.5% 54%,66% 58.4%,68% 63%,69.5% 69%,39% 69%)} body nav a[aria-label="Back to wardrobe"],.tools button:not([hidden]){display:inline-grid;place-items:center;min-width:36px;min-height:36px;font:23px/1 Georgia;text-decoration:none}
+body nav a[aria-label="Back to wardrobe"]{justify-content:start}
+body>nav{padding-block:14px}
+body>nav{align-items:center}
+body>nav a{white-space:nowrap}
+@media(max-width:850px){body>nav,body.practice>nav,body.wall-mode>nav{display:grid;grid-template-columns:repeat(3,max-content);justify-content:space-between;gap:6px 8px;font-size:clamp(10px,2.5vw,12px);padding:12px 0}
+body.practice>nav a:first-child{width:auto}
+body>nav a[aria-label="Back to wardrobe"]{min-height:26px}
+body>nav a[href="#practice"]{grid-column:1;grid-row:2}
+body>nav a[href="#textile"]{grid-column:2;grid-row:2}
+body>nav a[href="#cv"]{grid-column:3;grid-row:2}}
+</style>
+<link rel="stylesheet" href="wall.css?v=7"><script src="wall.js?v=7"></script><link rel="stylesheet" href="cases.css?v=7"><script src="cases.js?v=7"></script><link rel="stylesheet" href="practice.css?v=7"><script src="practice.js?v=7"></script><nav><a href="./?linen&v=7" aria-label="Back to wardrobe">←</a><a href="#design">Design Studies</a><a href="#construction">Construction</a><a href="#textile">Textile & Objects</a><a href="#practice">Professional Practice</a><a href="#cv">CV</a></nav>
+<main></main><footer>Qianmei Xu <a href="#knit">Double-Bed Knitting ↗</a></footer>
+<dialog aria-label="Image viewer"><div class="tools"><button id="close" aria-label="Close">×</button><button id="prev" aria-label="Previous image">←</button><span id="count"></span><button id="next" aria-label="Next image">→</button><button id="zoom" aria-label="Zoom in">＋</button></div><div id="stage"></div><div id="caption"></div><div id="strip"></div></dialog>
+<script>
+const $=s=>document.querySelector(s),main=$('main'),dlg=$('dialog'),stage=$('#stage')
+const groups={cv:['CV','',[]],practice:['Professional Practice','',[]],
+design:['Design Studies','Six studies in silhouette, material and form.',[
+['At the Verge',2025,[9],'A plate about to shatter. A bow drawn taut. These silhouettes hold the instant before release.'],
+['Frankenstein',2025,[10]],['Chinoiserie',2024,[6,7,8]],['Restore Regenerate Renew',2024,[15]],['Shape Theory',2024,[16]],['Greek Architecture',2023,[13,12,11]]]],
+construction:['Construction','From muslin and paper patterns to finished garments.',[
+['Blazer Construction',2025,[14,'t19']],['Shirt & Skirt',2024,[17,19,18]],['Asymmetric Shirt','Details & tech pack',['t20','t21']],['Digital Pattern Studies','Drafting',['t22']]]],
+textile:['Textile & Objects','Studies in yarn, cloth and sculptural form.',[
+['Double-Bed Knitting','16 swatches',[]],['Machine Knitwear',2025,[34,35]],['Woven Structure',2024,[32,33]],['Warm Winter',2024,[31]],['Broken Vase',2023,[28,26,27]],['Forest',2024,[29,30]]]]}
+const boxes=[[183,5,735,630],[914,0,810,811],[1717,5,942,1013],[216,638,630,826],[852,808,588,291],[876,1130,514,354],[1390,963,638,550],[1995,1018,640,1089],[225,1470,850,590],[1084,1488,955,1045],[260,2051,818,520],[1820,2125,796,985],[200,2560,1085,1104],[1246,2546,608,584],[1210,3190,789,358],[1962,3030,560,602]]
+const labels=['Full study board','Ivory mesh','Raised bands','Two-tone chevrons','Open ribs','Blush pockets','Horizontal ridges','Gathered waves','Colour-block pleats','Blue ladders','Diagonal folds','Curved openings','Fine zigzags','Ivory ladders','Soft blue pile','Charcoal bands','Lilac shimmer']
+const pad=i=>String(i).padStart(2,'0')
+function swatch(i,h){if(!i)return '<img src="studies/board.webp" alt="Full study board">';let [x,y,w,t]=boxes[i-1];return '<span class="crop" data-piece="'+i+'" style="aspect-ratio:'+w+'/'+t+';--w:calc('+h+' * '+w/t+');--actual:'+w*1.1+'px"><img alt="'+labels[i]+'" src="studies/board.webp" style="width:'+275200/w+'%;left:'+(-100*x/w)+'%;top:'+(-100*y/t)+'%"></span>'}
+function pic(f){return '<img alt="" src="studies/'+(typeof f==='number'?'p'+pad(f):f)+'.webp">'}
+let title,files,index,knitting,note
+function openSet(row,i=0,restore=false){
+if(!restore)history.pushState({...history.state,viewer:{row,i}},'',location.href)
+;[title,,files,note]=row;knitting=!files.length;if(knitting)files=labels.map((_,j)=>j)
+$('#strip').innerHTML=files.map((f,j)=>'<button aria-label="Image '+(j+1)+'">'+(knitting?(j?swatch(j,'48px'):'All'):pic(f))+'</button>').join('')
+Array.from($('#strip').children).forEach((b,j)=>b.onclick=()=>view(j));dlg.showModal();view(i);dlg.scrollTop=0}
+function view(n){index=(n+files.length)%files.length;if(history.state?.viewer)history.replaceState({...history.state,viewer:{...history.state.viewer,i:index}},'',location.href)
+stage.className='';setZoomIcon(false);stage.innerHTML=knitting?swatch(index,innerWidth<730?'51dvh':'61dvh'):pic(files[index]);stage.scrollTo(0,0)
+$('#caption').innerHTML='<strong>'+title+'</strong>'+(knitting?' / '+labels[index]:note?'<div>'+note+'</div>':'');$('#count').textContent=knitting?(index?pad(index)+' / 16':'Full board'):pad(index+1)+' / '+pad(files.length)
+for(let id of ['#prev','#next','#strip'])$(id).hidden=files.length<2
+$('#strip').style.display=files.length<2?'none':'flex'
+Array.from($('#strip').children).forEach((b,j)=>{b.classList.toggle('sel',index===j);if(index===j)b.scrollIntoView({block:'nearest',inline:'nearest'})})}
+function setZoomIcon(zoomed){$('#zoom').textContent=zoomed?'−':'＋';$('#zoom').setAttribute('aria-label',zoomed?'Fit image':'Zoom in')}
+$('#zoom').onclick=()=>{setZoomIcon(stage.classList.toggle('zoom'));stage.scrollTo((stage.scrollWidth-stage.clientWidth)/2,(stage.scrollHeight-stage.clientHeight)/2)}
+$('#prev').onclick=()=>view(index-1);$('#next').onclick=()=>view(index+1);$('#close').onclick=()=>history.back()
+dlg.oncancel=e=>{e.preventDefault();history.back()}
+document.onkeydown=e=>{if(dlg.open&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();view(index+(e.key==='ArrowLeft'?-1:1))}}
+function render(){dlg.close();shown=location.hash;let k=location.hash.slice(1),kn=k==='knit';if(!Object.hasOwn(groups,k)&&!kn)k='design'
+document.title=titles[k]+' · Qianmei Xu'
+document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+(kn?'textile':k)))
+let [t,desc,rows]=kn?['Double-Bed Knitting',''+writing.textile[0][1]+'',labels.slice(1)]:groups[k]
+document.body.classList.toggle('practice',k==='practice'||k==='cv');document.body.classList.toggle('case-mode',k==='practice'||k==='construction'||k==='textile');disposeWall?.();disposeWall=null;document.body.classList.toggle('wall-mode',k==='design');if(k==='design'){designRoom(rows);scrollTo(0,0);return}
+if(k==='cv'){cvPage();scrollTo(0,0);return}if(k==='practice'){practice();scrollTo(0,0);return}if(k==='construction'||k==='textile'){cases(k,t,rows);scrollTo(0,0);return}
+main.innerHTML='<h1>'+t+'</h1><p>'+desc+'</p>'+(kn?'<aside><a href="#textile">← Textile & Objects</a><button>View full board</button></aside>':'')+'<section class="'+(kn?'samples':'')+'"></section>'
+if(kn)$('aside button').onclick=()=>openSet(groups.textile[2][0])
+rows.forEach((r,j)=>{let b=document.createElement('button');b.innerHTML='<figure>'+(kn?swatch(j+1,innerWidth<=730?'45vw':'min(22vw,310px)'):r[2].length?pic(r[2][0]):swatch(10,'32vw'))+'</figure><small>'+pad(j+1)+(kn?'':' &nbsp; / &nbsp; '+r[1])+'</small>'+(kn?r:r[0]);b.onclick=()=>kn?openSet(groups.textile[2][0],j+1):r[2].length?openSet(r):goSection('#knit');$('section').append(b)});scrollTo(0,0)}
+const titles=Object.fromEntries(Object.entries(groups).map(([id,row])=>[id,row[0]]))
+titles.knit='Double-Bed Knitting'
+let shown
+if(!history.state?.studio){
+ const fromHome=document.referrer.split('?')[0]===new URL('./',location.href).href
+ history.replaceState({studio:true,depth:fromHome?1:0},'',location.href)
+}
+function goSection(hash){
+ if(location.hash===hash)return
+ const depth=history.state?.depth||0
+ history.pushState({studio:true,depth:depth?depth+1:0},'',hash)
+ render()
+}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a')
+ if(!a||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+ if(a.matches('nav a:first-child')&&history.state?.depth){
+  e.preventDefault();history.go(-history.state.depth)
+ }else if(a.getAttribute('href')?.startsWith('#')){
+  e.preventDefault()
+  if(location.hash==='#knit'&&a.hash==='#textile'&&history.state?.depth>1)history.back()
+  else goSection(a.hash)
+ }
+})
+function restoreSection(){
+ if(shown!==location.hash)render()
+ const viewer=history.state?.viewer
+ if(viewer)openSet(viewer.row,viewer.i,true)
+ else if(dlg.open)dlg.close()
+}
+window.onpopstate=restoreSection
+restoreSection()
+</script></html>
